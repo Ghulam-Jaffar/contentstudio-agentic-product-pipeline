@@ -52,8 +52,8 @@ Launch **two subagents in parallel** using the Task tool:
   - **Recommended Approach for ContentStudio** — synthesis of findings
 
 **Subagent B — Codebase Analysis** (subagent_type: "Explore", thoroughness: "medium")
-- Search `contentstudio-backend/` for: related models, controllers, services, routes
-- Search `contentstudio-frontend/` for: related modules, components, composables, routes
+- **Backend:** first check `contentstudio/docs/migration/ownership.yaml` and `contentstudio/README.md` ("What has moved in") to see whether the area has moved to the Go monolith. Search `contentstudio/server/` for moved areas (handlers, services, repositories, models) and `contentstudio-backend/` (Laravel) for the rest, including billing and posting
+- **Frontend:** search `contentstudio-frontend/` (the Vue app in production) for related modules, components, composables, routes; then check `frontend/apps/app/` (the new React app, on QA) for what already exists there
 - **If the feature involves mobile:** Also search `contentstudio-flutter/` — the single Flutter app that ships to both iOS and Android, and the only source of truth for mobile. Look in `lib/features/<feature>/` for related screens, widgets, providers/controllers, models, and API clients, plus `lib/core/` and `lib/shared/` for cross-cutting concerns. There is no other mobile codebase — the native iOS/Android repos are retired and no longer mounted.
 - **If the feature touches the marketing website** (pricing or plans, signup/login/trial handoff into the app, onboarding entry points, landing/SEO pages, product screenshots or copy on contentstudio.io, or a launch that needs a feature page): also search `contentstudio-website-v2/` (Next.js). Look in `pages/` for the affected routes, `components/` (`new-design/`, `sections/`, `PricingComponents/`) for reusable sections, and grep for `app.contentstudio.io/signup` / `/login` to map every entry point into the app and the `?package=` plan preset it passes.
 - Be token-efficient: use Grep to find files, then Read only the specific sections needed — don't read entire large files

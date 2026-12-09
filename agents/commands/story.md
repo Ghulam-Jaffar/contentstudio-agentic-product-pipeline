@@ -35,6 +35,7 @@ This contains a description of the change/improvement. It may include context ab
 - Use **Grep** to quickly find relevant files (e.g., search for route names, component names, model fields)
 - Use **Read** only on the specific files/sections you need — read targeted line ranges, not entire 500-line files
 - Identify: key file paths, current behavior, what needs to change, what can be reused
+- **Where to look:** for the backend, check `contentstudio/docs/migration/ownership.yaml` first. Moved areas live in `contentstudio/server/` (Go monolith), the rest (including billing and posting) in `contentstudio-backend/` (Laravel). For the frontend, current behaviour is in `contentstudio-frontend/` (Vue, production); check `frontend/apps/app/` (new React app, on QA) for what already exists there
 - **If the story involves mobile:** Also search `contentstudio-flutter/` — the single Flutter app for iOS + Android, and the only source of truth for mobile. Look in `lib/features/<feature>/` for screens, widgets, providers/controllers, models, and API clients, plus `lib/core/` and `lib/shared/`. There is no other mobile codebase — the native iOS/Android repos are retired and no longer mounted.
 - **If the story touches the marketing website** (pricing or plans, signup/login/trial handoff into the app, landing/SEO pages, product screenshots or copy on contentstudio.io): also search `contentstudio-website-v2/` (Next.js) — `pages/` for routes, `components/` for sections, and grep `app.contentstudio.io/signup` / `/login` to find every entry point into the app.
 
